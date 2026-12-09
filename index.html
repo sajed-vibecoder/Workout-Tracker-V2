@@ -113,10 +113,13 @@ input{-webkit-user-select:text;user-select:text}
 .lg{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
 .lg i{flex:none;width:10px;height:10px;border-radius:50%}.lg span{flex:1;font-weight:600}.lg em{font-style:normal;color:var(--mute)}
 .pg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px}.pg b{color:var(--acc)}
+#sc{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;scrollbar-width:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#sc::-webkit-scrollbar{display:none}
+#sc main{min-height:calc(100% + 1px)}
 </style>
 </head>
 <body>
-<main id="app"></main>
+<div id="sc"><main id="app"></main></div>
 <input type="file" id="fr" accept=".json,application/json" hidden><input type="file" id="fc" accept=".csv,text/csv,text/plain" hidden>
 <nav><button data-t="train">Train</button><button data-t="more">More</button><button data-t="volume">Volume</button><button data-t="body">Body</button></nav>
 <script>
@@ -165,7 +168,7 @@ var SCOL=['var(--acc)','#f3efe9','#9a9188','#e0b341'];
 var IXc=null;function ix(){return IXc||(IXc=buildIx(H))}
 var now=new Date(),td=now.getDay(),sel=td,tab='train',H=[],drafts={},db=null,mem=false;
 var cm={y:now.getFullYear(),m:now.getMonth()},selD=ymd(now);
-var app=document.getElementById('app');
+var app=document.getElementById('app'),SC=document.getElementById('sc');
 var PAL={blood:['Blood Red','#B5172B','#fff'],purple:['Royal Purple','#7C3AED','#fff'],teal:['Toxic Teal','#0D9488','#fff'],lime:['Radioactive Lime','#84CC16','#14110f'],blue:['Military Electric Blue','#2563EB','#fff'],copper:['Rust / Copper','#B45309','#fff'],silver:['Gunmetal Silver','#A3A3A3','#14110f']};
 var set={acc:'blood',rest:90,mus:'Chest'};
 try{var lsa=localStorage.getItem('gs-acc');if(lsa&&lsa in PAL)set.acc=lsa}catch(e){}
@@ -331,7 +334,7 @@ document.addEventListener('click',function(e){
 var t=e.target.closest('[data-tg]');
 if(t){var p=PLAN[sel],n=W[p].ex[+t.dataset.tg][0],o=dr(p).o,i=o.indexOf(n);if(i<0)o.push(n);else o.splice(i,1);t.parentNode.classList.toggle('open');saveDr();return}
 t=e.target.closest('button');if(!t)return;var d=t.dataset;
-if(d.t){window.scrollTo(0,0);if(d.t!==tab){tab=d.t;draw();window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)})}}
+if(d.t){SC.scrollTop=0;window.scrollTo(0,0);if(d.t!==tab){tab=d.t;draw();SC.scrollTop=0;window.scrollTo(0,0);requestAnimationFrame(function(){SC.scrollTop=0;window.scrollTo(0,0)})}}
 else if(d.adj){var pa=PLAN[sel],ea=W[pa].ex[+d.x],sa=getSets(pa,ea[0],ea[1])[+d.i],fa=d.adj,va=Math.max(0,Math.round((num(sa[fa])+ +d.dl)*10)/10);sa[fa]=va;dr(pa).u[ea[0]]=1;
 var ia=t.closest('.ex').querySelector('input[data-f="'+fa+'"][data-x="'+d.x+'"][data-i="'+d.i+'"]');if(ia)ia.value=va;saveDr()}
 else if(d.rg!==undefined){set.rng=+d.rg;saveSet();draw()}
