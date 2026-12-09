@@ -17,8 +17,8 @@
 <style>
 :root{--bg:#000000;--card:#201c19;--ink:#f3efe9;--mute:#9a9188;--line:#352f2a;--acc:#ff4a3d;--accInk:#14110f;--done:#f3efe9;--doneInk:#14110f;color-scheme:dark;box-sizing:border-box}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-html{height:100%;background:#000000;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.35 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+html{height:100%;overflow:hidden;background:#000000;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.35 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 main{max-width:520px;margin:0 auto;padding:14px 16px 96px}
 h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
@@ -99,7 +99,7 @@ input{-webkit-user-select:text;user-select:text}
 .sa{display:flex;align-items:center;gap:8px;margin:-2px 0 12px}
 .sa>span{flex:none}.sa .g{flex:1;min-width:0;display:flex;gap:6px}
 .sa button{flex:1;min-width:0;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:18px;line-height:1;padding:0}
-#sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#sc{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .chip.s{height:30px;padding:0 11px;font-size:13px}
 .bc{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;border-radius:10px;min-width:56px;height:36px;padding:0 10px}
 .bc.on{border-color:var(--acc);color:var(--acc)}
