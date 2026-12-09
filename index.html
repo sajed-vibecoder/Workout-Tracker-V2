@@ -18,6 +18,7 @@
 :root{--bg:#000000;--card:#201c19;--ink:#f3efe9;--mute:#9a9188;--line:#352f2a;--acc:#ff4a3d;--accInk:#14110f;--done:#f3efe9;--doneInk:#14110f;color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html.fit{overflow:hidden}
 html{height:100%;background:#000000;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.35 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
@@ -306,7 +307,10 @@ var h='<h1>Body</h1><p class="sub">'+(last?fd(last)+' · ':'')+'inches · tap a 
 BF.forEach(function(r){var ks=r[1];h+='<div>'+r[0]+'</div>'+bc(ks[0])+(ks[1]?bc(ks[1]):'<div></div>');ks.forEach(function(k){if(bx==k)h+=bp(k)})});
 return h+'</div>'}
 var NB=document.querySelectorAll('nav button');
+function fitPage(){var de=document.documentElement;de.classList.toggle('fit',(tab=='volume'||tab=='body')&&de.scrollHeight<=window.innerHeight+8)}
+window.addEventListener('resize',fitPage);
 function draw(){app.innerHTML=tab=='train'?train():tab=='cal'?cal():tab=='more'?more():tab=='volume'?volume():body();
+fitPage();
 for(var i=0;i<NB.length;i++){var c=NB[i].dataset.t==tab||(tab=='cal'&&NB[i].dataset.t=='train')?'on':'';if(NB[i].className!==c)NB[i].className=c}}
 /* backup / import */
 function exportData(){var d=ymd(new Date()),txt=JSON.stringify({app:'gym-split',version:1,exported:new Date().toISOString(),workouts:H,body:BD}),name='gym-split-backup-'+d+'.json';
