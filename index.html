@@ -96,8 +96,9 @@ input{-webkit-user-select:text;user-select:text}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .ib{flex:none;width:44px;height:44px;margin-top:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0;font:inherit;font-size:24px;font-weight:700;display:grid;place-items:center}
 .ib svg{width:22px;height:22px;pointer-events:none}
-.sa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
-.sa button{height:38px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:0}
+.sa{display:flex;gap:6px;margin:-2px 0 12px}
+.sa button{flex:none;width:52px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:13px;padding:0}
+.sa button:nth-child(3){margin-left:auto}
 .sa button:active,.ib:active{background:var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px}
@@ -218,7 +219,7 @@ w.ex.forEach(function(e){tot+=e[1]});
 h+='<div class="head"><h2>'+w.name+'</h2><span>'+tot+' sets</span></div>';
 w.ex.forEach(function(e,x){var sets=getSets(p,e[0],e[1]),pv=findPrev(ix(),e[0]);
 h+='<div class="ex'+(d.o.indexOf(e[0])>=0?' open':'')+'"><div class="eh" data-tg="'+x+'"><h3>'+esc(e[0])+'</h3><div class="sets">'+e[1]+'<small>sets</small></div></div><div class="sb"><div class="pv">'+(pv?'Previous · '+fd(pv.date):'No previous session')+'</div>';
-sets.forEach(function(s,i){h+='<div class="sr'+(s.d?' dn':'')+'">'+scHtml(p,x,i)+'<input inputmode="decimal" data-f="w" data-x="'+x+'" data-i="'+i+'" value="'+esc(s.w)+'" aria-label="Weight kg"><small>kg</small><input inputmode="numeric" data-f="r" data-x="'+x+'" data-i="'+i+'" value="'+esc(s.r)+'" aria-label="Reps"><small>reps</small><button class="ck" data-ck="'+x+','+i+'" aria-label="Done">✓</button></div><div class="sa">'+[['w',-2.5,'−2.5 kg'],['w',2.5,'+2.5 kg'],['r',-1,'−1 rep'],['r',1,'+1 rep']].map(function(a){return '<button data-adj="'+a[0]+'" data-dl="'+a[1]+'" data-x="'+x+'" data-i="'+i+'" aria-label="'+a[2]+'">'+a[2]+'</button>'}).join('')+'</div>'});
+sets.forEach(function(s,i){h+='<div class="sr'+(s.d?' dn':'')+'">'+scHtml(p,x,i)+'<input inputmode="decimal" data-f="w" data-x="'+x+'" data-i="'+i+'" value="'+esc(s.w)+'" aria-label="Weight kg"><small>kg</small><input inputmode="numeric" data-f="r" data-x="'+x+'" data-i="'+i+'" value="'+esc(s.r)+'" aria-label="Reps"><small>reps</small><button class="ck" data-ck="'+x+','+i+'" aria-label="Done">✓</button></div><div class="sa">'+[['w',-2.5,'−2.5'],['w',2.5,'+2.5'],['r',-1,'−1'],['r',1,'+1']].map(function(a){return '<button data-adj="'+a[0]+'" data-dl="'+a[1]+'" data-x="'+x+'" data-i="'+i+'" aria-label="'+a[2]+(a[0]=='w'?' kg':' rep')+'">'+a[2]+'</button>'}).join('')+'</div>'});
 h+='</div></div>'});
 var dc=doneCount(p);h+='<button class="fin" id="fin" data-a="fin"'+(dc?'':' disabled')+'>'+finLabel(dc)+'</button>';
 return h}
